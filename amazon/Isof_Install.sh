@@ -1,0 +1,35 @@
+#!/bin/bash
+SERVICE="lsof"
+
+PACKAGE_UPDATE="sudo yum update -y"
+INSTALL_SERVICE="sudo yum install -y"
+
+STATUS_SERVICE="sudo systemctl status"
+STATUS_OPTION="--no-pager"
+RESTART_SERVICE="sudo systemctl restart"
+RELOAD_SERVICE="sudo systemctl reload"
+ENABLE_SERVICE="sudo systemctl enable"
+DAEMON_REEXEC="sudo systemctl daemon-reexec"
+
+echo ""
+echo "[INFO] ------------------------ "
+echo "[INFO] Package Update"
+echo "[INFO] ------------------------ "
+    $PACKAGE_UPDATE
+
+echo ""
+echo "[INFO] ------------------------ "
+echo "[INFO] $SERVICE Install"
+echo "[INFO] ------------------------ "
+    $INSTALL_SERVICE $SERVICE
+
+echo ""
+echo "[INFO] ------------------------ "
+echo "[INFO] $SERVICE Install Check"
+echo "[INFO] ------------------------ "
+    $SERVICE --version
+
+echo ""
+echo "[INFO] ------------------------ "
+echo "[INFO] $SERVICE Install Success"
+echo "[INFO] ------------------------ "
